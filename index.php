@@ -1,19 +1,27 @@
 <?php
-// Bật hiển thị lỗi để dễ debug trong quá trình code (khi web chạy thật thì nên tắt)
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Lấy thông tin controller từ URL (Ví dụ: index.php?controller=room)
-// Nếu không có, mặc định sẽ gọi 'room'
-$controllerName = isset($_GET['controller']) ? $_GET['controller'] : 'room';
+// MẶC ĐỊNH bây giờ sẽ là trang chủ ('home')
+$controllerName = isset($_GET['controller']) ? $_GET['controller'] : 'home';
 
-// Điều hướng (Routing)
 if ($controllerName === 'room') {
     require_once 'controllers/RoomController.php';
     $controller = new RoomController();
     $controller->handleRequest();
-} else {
-    echo "<h1>Lỗi 404 - Không tìm thấy trang (Controller không tồn tại).</h1>";
+} 
+elseif ($controllerName === 'home') {
+    require_once 'controllers/HomeController.php';
+    $controller = new HomeController();
+    $controller->index();
+} 
+elseif ($controllerName === 'booking') {
+    require_once 'controllers/BookingController.php';
+    $controller = new BookingController();
+    $controller->create();
+}
+else {
+    echo "<h1>Lỗi 404 - Không tìm thấy trang.</h1>";
 }
 ?>
